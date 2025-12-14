@@ -1,28 +1,34 @@
-# AutoFill Forms - Chrome Extension
+# AutoFill Forms
 
-A Chrome extension that saves form input values per website and automatically fills those forms when you revisit the page.
+🔄 Chrome Extension to save and auto-fill form data per website — preview fields before saving, edit values anytime, copy with one click.
+
+![AutoFill Extension Screenshot](assets/screenshot.png)
 
 ## Features
 
-- **Save Form Data**: Click "Save Form" to capture all form fields on the current page
-- **Auto-fill Forms**: Click "Autofill Form" to fill saved values, or enable auto-fill on page load
-- **Per-domain Storage**: Form data is stored separately for each website
-- **React/Vue Support**: Dispatches input/change events for compatibility with modern frameworks
-- **Privacy-focused**: Data stays in your browser using Chrome's sync storage
+- **Preview Before Saving** — See all detected form fields and edit values before saving
+- **Per-Site Storage** — Form data is stored separately for each website
+- **Edit Anytime** — View, modify, or delete saved fields from the popup
+- **Copy Values** — One-click copy any field value to clipboard
+- **Auto-fill Support** — Fill forms manually or enable auto-fill on page load
+- **React/Vue Compatible** — Dispatches proper events for modern frameworks
+- **Privacy-focused** — All data stays in your browser (Chrome sync storage)
 
 ## Installation
 
-1. Open Chrome and navigate to `chrome://extensions/`
-2. Enable **Developer mode** (toggle in top-right corner)
-3. Click **Load unpacked**
-4. Select the `auto-fill` folder
+1. Download or clone this repository
+2. Open Chrome and go to `chrome://extensions/`
+3. Enable **Developer mode** (toggle in top-right corner)
+4. Click **Load unpacked**
+5. Select the `auto-fill` folder
 
 ## Usage
 
-1. Navigate to any webpage with a form
-2. Fill in the form fields you want to save
-3. Click the extension icon and press **Save Form**
-4. When you revisit the page, click **Autofill Form** or enable auto-fill on page load
+1. **Visit any page** with a form
+2. **Click the extension icon** — see all detected fields
+3. **Edit values** if needed, remove fields you don't want
+4. **Click "Save These Fields"**
+5. **Revisit the page** → click "Autofill Form" or enable auto-fill on page load
 
 ## Files
 
@@ -32,20 +38,22 @@ auto-fill/
 ├── content.js       # Content script for DOM interaction
 ├── popup.html       # Extension popup UI
 ├── popup.js         # Popup logic and messaging
-├── styles.css       # Popup styles
-└── icons/           # Extension icons
-    ├── icon16.png
-    ├── icon48.png
-    └── icon128.png
+├── styles.css       # Popup styles (dark theme)
+├── icons/           # Extension icons
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+└── assets/
+    └── screenshot.png
 ```
 
 ## Technical Details
 
-- **Manifest V3**: Uses the latest Chrome extension manifest format
-- **Field Matching**: Matches fields by `name` attribute (falls back to `id`)
-- **Supported Elements**: `<input>`, `<textarea>`, `<select>`
-- **Event Dispatching**: Fires `input` and `change` events after filling values
-- **Storage**: Uses `chrome.storage.sync` for cross-device persistence
+- **Manifest V3** — Latest Chrome extension format
+- **Field Matching** — Matches by `name` attribute (falls back to `id`)
+- **Supported Elements** — `<input>`, `<textarea>`, `<select>`
+- **Event Dispatching** — Fires `input` and `change` events for framework compatibility
+- **Storage** — Uses `chrome.storage.sync` for cross-device persistence
 
 ## Data Structure
 
@@ -61,12 +69,13 @@ auto-fill/
 
 ## Permissions
 
-- `storage`: Save form data
-- `activeTab`: Access current tab
-- `scripting`: Inject content scripts
-- `<all_urls>`: Work on any website
+| Permission   | Purpose                |
+| ------------ | ---------------------- |
+| `storage`    | Save form data         |
+| `activeTab`  | Access current tab     |
+| `scripting`  | Inject content scripts |
+| `<all_urls>` | Work on any website    |
 
 ## License
 
 MIT
-
