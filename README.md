@@ -2,7 +2,8 @@
 
 🔄 Chrome Extension to save and auto-fill form data per website — preview fields before saving, edit values anytime, copy with one click.
 
-![AutoFill Extension Screenshot](assets/screenshot.png)
+<img width="408" height="638" alt="CleanShot 2025-12-14 at 13 52 54" src="https://github.com/user-attachments/assets/949a92fb-4cbb-442b-a281-f81f486047b5" />
+
 
 ## Features
 
